@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>경비 피하기</title>
+<meta name="claude:search" content="경비 피하기: 우장산 비탈에 선 한국폴리텍대학 서울강서캠퍼스를 실제 고저차대로 옮긴 1인칭 4인 협동 공포 탈출 게임. 밤 12시에 담을 넘어 들어가 물건 5개를 찾고, 섬뜩한 경비를 피해 정문을 열고 나온다. 혼자면 AI 동료 3명이 함께하고, 친구는 방 이름으로 들어온다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:type" content="website"><meta property="og:title" content="경비 피하기"><meta property="og:description" content="밤 12시, 문 닫힌 학교. 친구와 최대 4명이 함께하는 1인칭 공포 탈출. 링크를 누르고 이름만 적으면 바로 시작."><meta property="og:url" content="https://jeehounsong.github.io/guard-escape/"><meta property="og:image" content="https://jeehounsong.github.io/guard-escape/assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="게임 화면"></canvas>
+
+<main id="title" class="screen">
+  <div class="poster">
+    <h1><span>경비</span><span>피하기</span></h1>
+    <p class="lead">밤 12시, 문 닫힌 학교. 담을 넘는 순간 시작된다.</p>
+    <div id="loading"><div class="bar"><i></i></div><p>학교를 불러오는 중 <b id="pct">0%</b></p></div>
+    <div id="menu" hidden>
+      <div class="row"><button id="solo" class="big">혼자 시작<small>AI 동료 3명과 함께</small></button><button id="multi" class="big alt">친구와 하기<small>최대 4명, 빈자리는 AI</small></button></div>
+      <form id="join" hidden>
+        <label>내 이름<input id="name" maxlength="12" autocomplete="off" placeholder="예: 지훈"></label>
+        <label>방 이름<input id="room" maxlength="24" autocomplete="off" placeholder="친구와 똑같이 입력"></label>
+        <button class="big" type="submit">들어가기</button><p id="joinmsg" role="status"></p>
+      </form>
+      <div id="lobby" hidden><h2 id="lobbyname"></h2><ul id="people"></ul><button id="invite" class="big alt" hidden>초대 링크 보내기<small>누르면 링크가 복사돼요</small></button><button id="go" class="big">시작</button><button id="quit" class="plain">나가기</button><p id="invmsg" role="status"></p></div>
+      <fieldset class="opt"><legend>난이도</legend><div class="seg" data-o="diff"><button data-v="easy">쉬움</button><button data-v="normal">보통</button><button data-v="hard">악몽</button></div></fieldset>
+      <fieldset class="opt"><legend>화질</legend><div class="seg" data-o="q"><button data-v="low">낮음</button><button data-v="mid">보통</button><button data-v="high">높음</button></div><label class="chk"><input type="checkbox" id="perfc">프레임 표시</label></fieldset>
+      <p id="gpu" class="gpu"></p>
+      <div class="opt sl"><label>소리<input type="range" id="vol" min="0" max="1" step=".05"></label><label>마우스 감도<input type="range" id="sens" min=".3" max="2.5" step=".1"></label></div>
+    </div>
+  </div>
+  <aside class="how">
+    <h2>탈출 방법</h2>
+    <ol><li>정문 옆 담을 넘는다.</li><li>건물을 뒤져 목록의 물건 5개를 찾는다.</li><li>경비실 제어반에서 정문을 연다.</li><li>정문으로 뛴다. 06시가 되면 끝.</li></ol>
+    <p>잡히면 4관 강당의 철창에 갇힌다. 동료가 E를 길게 눌러 꺼내 줄 수 있다.</p>
+    <dl class="keys"><dt>WASD</dt><dd>이동</dd><dt>Shift</dt><dd>달리기 (소리가 크다)</dd><dt>C</dt><dd>앉기 (조용하다)</dd><dt>Space</dt><dd>담 넘기</dd><dt>E</dt><dd>줍기, 문, 숨기, 구출</dd><dt>F</dt><dd>손전등</dd><dt>M</dt><dd>지도</dd><dt>P</dt><dd>프레임 표시</dd><dt>1 2 3 4</dt><dd>AI 동료: 따라와, 찾아, 숨어, 알아서</dd></dl>
+    <p class="note">실제 학교와 무관한 팬 게임입니다. 건물 배치와 땅 높이는 공개 지도를 참고했고, 실내와 등장인물은 상상입니다. 자료: Overture Maps, OpenStreetMap 기여자(ODbL), Copernicus DEM.</p>
+    <details class="note" id="credits"><summary>전체 자료와 라이선스</summary><pre></pre></details>
+  </aside>
+</main>
+
+<div id="hud" hidden>
+  <div id="clock"><b>00:00</b><span id="goal"></span></div>
+  <ul id="list"></ul>
+  <ul id="team"></ul>
+  <div id="stat"><div class="g" id="stam"><span>체력</span><i></i></div><div class="g" id="bat"><span>손전등</span><i></i></div></div>
+  <div id="dot"></div><svg id="alert" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+  <div id="prompt" hidden><kbd>E</kbd><span></span><i></i></div>
+  <div id="perf" hidden></div>
+  <div id="sub" aria-live="polite"></div><div id="big"></div>
+  <div id="touch" hidden><div class="stick"><div class="nub"></div></div><div class="tb">
+    <button data-k="KeyE">잡기</button><button data-k="Space">넘기</button><button data-k="ShiftLeft" data-t="1" aria-pressed="false">달리기</button><button data-k="KeyC" data-t="1" aria-pressed="false">앉기</button><button data-k="KeyF">손전등</button><button data-k="KeyM">지도</button></div></div>
+</div>
+<div id="map" class="screen" hidden><div class="sheet"><canvas id="mapc"></canvas><div class="legend"><span class="me">나</span><span class="fr">동료</span><span class="it">찾을 물건이 있는 방</span><span class="ja">철창</span><button id="mapx" class="plain">닫기 (M)</button></div></div></div>
+<div id="pause" class="screen" hidden><div class="box"><h2>일시 정지</h2><p>화면을 누르면 계속합니다. 다른 사람과 함께라면 게임은 멈추지 않아요.</p><div class="opt sl"><label>소리<input type="range" id="vol2" min="0" max="1" step=".05"></label><label>마우스 감도<input type="range" id="sens2" min=".3" max="2.5" step=".1"></label></div><button id="resume" class="big">계속하기</button><button id="exit" class="plain">처음 화면으로</button></div></div>
+<div id="end" class="screen" hidden><div class="box"><h2 id="endt"></h2><p id="endp"></p><ul id="endl"></ul><button id="again" class="big">다시 하기</button><button id="home" class="plain">처음 화면으로</button></div></div>
+<div id="fail" class="screen" hidden><div class="box"><h2>게임을 열지 못했어요</h2><p id="failp"></p><button id="retry" class="big">다시 불러오기</button></div></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

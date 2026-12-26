@@ -1,0 +1,25 @@
+경비 피하기 - 자료와 라이선스
+
+이 게임은 실제 학교, 그 직원과 무관한 팬 작품입니다.
+
+지도와 지형
+- 건물 윤곽, 도로: Overture Maps Foundation, © OpenStreetMap contributors (ODbL 1.0)
+- 지형 높이: Copernicus DEM GLO-30 (© DLR e.V. 2010-2014, © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA), AWS Terrain Tiles
+- 배치 확인: 한국폴리텍대학 서울강서캠퍼스 공개 캠퍼스 맵 (참고만 했고 그림은 쓰지 않음)
+- 현장 모습 확인: 카카오맵 로드뷰와 항공사진, 네이버 지도 거리뷰 (보고 참고만 했고 사진은 쓰지 않음)
+
+캐릭터
+- 인체 모델: MakeHuman / MPFB 기본 메시와 의상 (CC0)
+- 동작: Universal Animation Library, Quaternius (CC0)
+
+목소리
+- 경비 외침: 음성 합성 Supertonic 3 (MIT, © Supertone Inc.)
+
+글꼴
+- 화면: Black Han Sans, IBM Plex Sans KR (SIL Open Font License 1.1)
+- 간판: Black Han Sans, 나눔고딕, 나눔명조, 나눔손글씨 펜, 송명, 도현 (SIL Open Font License 1.1)
+
+소프트웨어
+- three.js r180 (MIT, vendor/three-LICENSE.txt), meshoptimizer decoder (MIT, © Arseny Kapoulkine)
+
+나머지 건물, 실내, 소품, 재질, 조명, 소리는 Blender와 코드로 직접 만들었습니다.
